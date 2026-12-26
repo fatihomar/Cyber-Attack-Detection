@@ -1,0 +1,13 @@
+Metric,Model,FS Method,Mean,Std,Dummy Mean,Absolute Gain vs Dummy,Relative Gain vs Dummy (%)
+Average Precision,Dummy Classifier (Stage 13.7),bypassed,0.048382,1e-06,0.048382,0.0,0.0
+Average Precision,Default Random Forest (Stage 13.7),tree,0.981716,0.000967,0.048382,0.933335,1929.11
+Average Precision,Tuned Random Forest (Stage 13.8),tree,0.983347,0.001125,0.048382,0.934965,1932.48
+F1-macro,Dummy Classifier (Stage 13.7),bypassed,0.487605,0.0,0.487605,0.0,0.0
+F1-macro,Default Random Forest (Stage 13.7),tree,0.933996,0.001125,0.487605,0.446391,91.55
+F1-macro,Tuned Random Forest (Stage 13.8),tree,0.935527,0.002305,0.487605,0.447922,91.86
+Recall (Attack),Dummy Classifier (Stage 13.7),bypassed,0.0,0.0,0.0,0.0,
+Recall (Attack),Default Random Forest (Stage 13.7),tree,0.998633,0.000809,0.0,0.998633,
+Recall (Attack),Tuned Random Forest (Stage 13.8),tree,0.997052,0.002089,0.0,0.997052,
+ROC-AUC,Dummy Classifier (Stage 13.7),bypassed,0.5,0.0,0.5,0.0,0.0
+ROC-AUC,Default Random Forest (Stage 13.7),tree,0.999035,4.4e-05,0.5,0.499035,99.81
+ROC-AUC,Tuned Random Forest (Stage 13.8),tree,0.999114,5.3e-05,0.5,0.499114,99.82

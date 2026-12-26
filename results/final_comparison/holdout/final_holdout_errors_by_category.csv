@@ -1,0 +1,11 @@
+Category,Rows,Attacks,Errors,Error Rate (%)
+Normal,391819,0,4565,1.1651
+Fuzzers,4349,4349,90,2.0694
+Analysis,420,420,30,7.1429
+Exploits,5491,5491,10,0.1821
+Generic,5080,5080,1,0.0197
+Backdoor,397,397,0,0.0
+DoS,1107,1107,0,0.0
+Reconnaissance,2710,2710,0,0.0
+Shellcode,334,334,0,0.0
+Worms,38,38,0,0.0

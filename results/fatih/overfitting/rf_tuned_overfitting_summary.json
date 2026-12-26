@@ -1,0 +1,52 @@
+{
+  "stage": "Stage 13.9 \u2014 Overfitting Analysis (Tuned RF + Tree-FS)",
+  "best_rf_overrides": {
+    "n_estimators": 60,
+    "min_samples_split": 5,
+    "min_samples_leaf": 10,
+    "max_features": 0.3,
+    "max_depth": 30
+  },
+  "summary": [
+    {
+      "Metric": "Average Precision",
+      "Train Mean": 0.990772,
+      "Train Std": 0.001575,
+      "Val Mean": 0.983347,
+      "Val Std": 0.001125,
+      "Gap (Train - Val) Mean": 0.007425,
+      "Gap (Train - Val) Std": 0.000652,
+      "Train (Mean \u00b1 Std)": "0.9908 \u00b1 0.0016",
+      "Validation (Mean \u00b1 Std)": "0.9833 \u00b1 0.0011",
+      "Gap (Mean \u00b1 Std)": "+0.0074 \u00b1 0.0007",
+      "Diagnostic Assessment": "Well-generalized (negligible train-val gap <= 0.02)"
+    },
+    {
+      "Metric": "F1-macro",
+      "Train Mean": 0.938251,
+      "Train Std": 0.003463,
+      "Val Mean": 0.935527,
+      "Val Std": 0.002305,
+      "Gap (Train - Val) Mean": 0.002724,
+      "Gap (Train - Val) Std": 0.00177,
+      "Train (Mean \u00b1 Std)": "0.9383 \u00b1 0.0035",
+      "Validation (Mean \u00b1 Std)": "0.9355 \u00b1 0.0023",
+      "Gap (Mean \u00b1 Std)": "+0.0027 \u00b1 0.0018",
+      "Diagnostic Assessment": "Well-generalized (negligible train-val gap <= 0.02)"
+    },
+    {
+      "Metric": "ROC-AUC",
+      "Train Mean": 0.999518,
+      "Train Std": 8.2e-05,
+      "Val Mean": 0.999114,
+      "Val Std": 5.3e-05,
+      "Gap (Train - Val) Mean": 0.000404,
+      "Gap (Train - Val) Std": 4.3e-05,
+      "Train (Mean \u00b1 Std)": "0.9995 \u00b1 0.0001",
+      "Validation (Mean \u00b1 Std)": "0.9991 \u00b1 0.0001",
+      "Gap (Mean \u00b1 Std)": "+0.0004 \u00b1 0.0000",
+      "Diagnostic Assessment": "Well-generalized (negligible train-val gap <= 0.02)"
+    }
+  ],
+  "interpretation": "Across 3 group-isolated folds (StratifiedGroupKFold), Tuned Random Forest with Tree-Based FS achieved Average Precision Train=0.9908 \u00b1 0.0016 vs. Val=0.9833 \u00b1 0.0011 (Gap=+0.0074 \u00b1 0.0007), F1-macro Train=0.9383 \u00b1 0.0035 vs. Val=0.9355 \u00b1 0.0023 (Gap=+0.0027 \u00b1 0.0018), and ROC-AUC Train=0.9995 \u00b1 0.0001 vs. Val=0.9991 \u00b1 0.0001 (Gap=+0.0004 \u00b1 0.0000). High validation metrics combined with tightly bounded train-validation gaps and low inter-fold standard deviations indicate strong generalization without underfitting; any small positive gap reflects expected tree-ensemble memorization controlled by max_depth, min_samples_leaf, and fold-internal feature reduction (~88% fewer features)."
+}

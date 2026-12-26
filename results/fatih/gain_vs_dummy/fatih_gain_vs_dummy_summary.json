@@ -1,0 +1,169 @@
+{
+  "stage": "Stage 13.10 \u2014 Gain vs. Dummy Baseline Analysis",
+  "metrics": [
+    "Average Precision",
+    "F1-macro",
+    "Recall (Attack)",
+    "ROC-AUC"
+  ],
+  "numeric_comparison": [
+    {
+      "Metric": "Average Precision",
+      "Model": "Dummy Classifier (Stage 13.7)",
+      "FS Method": "bypassed",
+      "Mean": 0.048382,
+      "Std": 1e-06,
+      "Dummy Mean": 0.048382,
+      "Absolute Gain vs Dummy": 0.0,
+      "Relative Gain vs Dummy (%)": 0.0
+    },
+    {
+      "Metric": "Average Precision",
+      "Model": "Default Random Forest (Stage 13.7)",
+      "FS Method": "tree",
+      "Mean": 0.981716,
+      "Std": 0.000967,
+      "Dummy Mean": 0.048382,
+      "Absolute Gain vs Dummy": 0.933335,
+      "Relative Gain vs Dummy (%)": 1929.11
+    },
+    {
+      "Metric": "Average Precision",
+      "Model": "Tuned Random Forest (Stage 13.8)",
+      "FS Method": "tree",
+      "Mean": 0.983347,
+      "Std": 0.001125,
+      "Dummy Mean": 0.048382,
+      "Absolute Gain vs Dummy": 0.934965,
+      "Relative Gain vs Dummy (%)": 1932.48
+    },
+    {
+      "Metric": "F1-macro",
+      "Model": "Dummy Classifier (Stage 13.7)",
+      "FS Method": "bypassed",
+      "Mean": 0.487605,
+      "Std": 0.0,
+      "Dummy Mean": 0.487605,
+      "Absolute Gain vs Dummy": 0.0,
+      "Relative Gain vs Dummy (%)": 0.0
+    },
+    {
+      "Metric": "F1-macro",
+      "Model": "Default Random Forest (Stage 13.7)",
+      "FS Method": "tree",
+      "Mean": 0.933996,
+      "Std": 0.001125,
+      "Dummy Mean": 0.487605,
+      "Absolute Gain vs Dummy": 0.446391,
+      "Relative Gain vs Dummy (%)": 91.55
+    },
+    {
+      "Metric": "F1-macro",
+      "Model": "Tuned Random Forest (Stage 13.8)",
+      "FS Method": "tree",
+      "Mean": 0.935527,
+      "Std": 0.002305,
+      "Dummy Mean": 0.487605,
+      "Absolute Gain vs Dummy": 0.447922,
+      "Relative Gain vs Dummy (%)": 91.86
+    },
+    {
+      "Metric": "Recall (Attack)",
+      "Model": "Dummy Classifier (Stage 13.7)",
+      "FS Method": "bypassed",
+      "Mean": 0.0,
+      "Std": 0.0,
+      "Dummy Mean": 0.0,
+      "Absolute Gain vs Dummy": 0.0,
+      "Relative Gain vs Dummy (%)": NaN
+    },
+    {
+      "Metric": "Recall (Attack)",
+      "Model": "Default Random Forest (Stage 13.7)",
+      "FS Method": "tree",
+      "Mean": 0.998633,
+      "Std": 0.000809,
+      "Dummy Mean": 0.0,
+      "Absolute Gain vs Dummy": 0.998633,
+      "Relative Gain vs Dummy (%)": NaN
+    },
+    {
+      "Metric": "Recall (Attack)",
+      "Model": "Tuned Random Forest (Stage 13.8)",
+      "FS Method": "tree",
+      "Mean": 0.997052,
+      "Std": 0.002089,
+      "Dummy Mean": 0.0,
+      "Absolute Gain vs Dummy": 0.997052,
+      "Relative Gain vs Dummy (%)": NaN
+    },
+    {
+      "Metric": "ROC-AUC",
+      "Model": "Dummy Classifier (Stage 13.7)",
+      "FS Method": "bypassed",
+      "Mean": 0.5,
+      "Std": 0.0,
+      "Dummy Mean": 0.5,
+      "Absolute Gain vs Dummy": 0.0,
+      "Relative Gain vs Dummy (%)": 0.0
+    },
+    {
+      "Metric": "ROC-AUC",
+      "Model": "Default Random Forest (Stage 13.7)",
+      "FS Method": "tree",
+      "Mean": 0.999035,
+      "Std": 4.4e-05,
+      "Dummy Mean": 0.5,
+      "Absolute Gain vs Dummy": 0.499035,
+      "Relative Gain vs Dummy (%)": 99.81
+    },
+    {
+      "Metric": "ROC-AUC",
+      "Model": "Tuned Random Forest (Stage 13.8)",
+      "FS Method": "tree",
+      "Mean": 0.999114,
+      "Std": 5.3e-05,
+      "Dummy Mean": 0.5,
+      "Absolute Gain vs Dummy": 0.499114,
+      "Relative Gain vs Dummy (%)": 99.82
+    }
+  ],
+  "pretty_summary": [
+    {
+      "Metric": "Average Precision",
+      "Dummy (Stage 13.7)": "0.0484 \u00b1 0.0000",
+      "Default RF (Stage 13.7)": "0.9817 \u00b1 0.0010",
+      "Default RF Gain vs Dummy": "+0.9333 (+1929.11%)",
+      "Tuned RF (Stage 13.8)": "0.9833 \u00b1 0.0011",
+      "Tuned RF Gain vs Dummy": "+0.9350 (+1932.48%)",
+      "Tuned - Default Delta": "+0.0016"
+    },
+    {
+      "Metric": "F1-macro",
+      "Dummy (Stage 13.7)": "0.4876 \u00b1 0.0000",
+      "Default RF (Stage 13.7)": "0.9340 \u00b1 0.0011",
+      "Default RF Gain vs Dummy": "+0.4464 (+91.55%)",
+      "Tuned RF (Stage 13.8)": "0.9355 \u00b1 0.0023",
+      "Tuned RF Gain vs Dummy": "+0.4479 (+91.86%)",
+      "Tuned - Default Delta": "+0.0015"
+    },
+    {
+      "Metric": "Recall (Attack)",
+      "Dummy (Stage 13.7)": "0.0000 \u00b1 0.0000",
+      "Default RF (Stage 13.7)": "0.9986 \u00b1 0.0008",
+      "Default RF Gain vs Dummy": "+0.9986 (N/A (Dummy = 0.0000))",
+      "Tuned RF (Stage 13.8)": "0.9971 \u00b1 0.0021",
+      "Tuned RF Gain vs Dummy": "+0.9971 (N/A (Dummy = 0.0000))",
+      "Tuned - Default Delta": "-0.0016"
+    },
+    {
+      "Metric": "ROC-AUC",
+      "Dummy (Stage 13.7)": "0.5000 \u00b1 0.0000",
+      "Default RF (Stage 13.7)": "0.9990 \u00b1 0.0000",
+      "Default RF Gain vs Dummy": "+0.4990 (+99.81%)",
+      "Tuned RF (Stage 13.8)": "0.9991 \u00b1 0.0001",
+      "Tuned RF Gain vs Dummy": "+0.4991 (+99.82%)",
+      "Tuned - Default Delta": "+0.0001"
+    }
+  ]
+}
