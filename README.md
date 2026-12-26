@@ -19,15 +19,15 @@ Bu proje, ağ trafiğini iki sınıfa ayırmak için uçtan uca bir makine öğr
 
 Projede yaklaşık 2,54 milyon ham ağ trafiği kaydı içeren **UNSW-NB15** veri seti kullanılmaktadır.
 
-Üç makine öğrenmesi algoritması değerlendirilmiştir:
+Üç ekip üyesi, aynı bölme ve doğrulama protokolü altında farklı bir öznitelik seçimi yöntemi (Tree-Based, Mutual Information, L1) uygulamış ve her yöntemle aynı beş model değerlendirilmiştir:
 
+- Dummy Classifier (çoğunluk sınıfı referansı)
 - Logistic Regression
 - Decision Tree
 - Random Forest
+- Extra Trees
 
-Ayrıca referans noktası olarak bir **Çoğunluk Sınıfı Referans Modeli (Majority-Class Baseline)** uygulanmıştır.
-
-Nihai model, doğrulama performansına — özellikle **Average Precision (AP)** metriğine — göre seçilmiş ve ayrı bir **Holdout Test** seti üzerinde değerlendirilmiştir.
+Nihai model olarak, en yüksek çapraz doğrulama **Average Precision (AP)** değerine ulaşan **Mutual Information + ayarlanmış Random Forest** seçilmiş (CV AP 0,9858 ± 0,0004) ve ayrı **Holdout Test** setinde bir kez değerlendirilmiştir (AP 0,9869).
 
 ### Öne Çıkan Özellikler
 
@@ -37,7 +37,7 @@ Nihai model, doğrulama performansına — özellikle **Average Precision (AP)**
 - Grup duyarlı eğitim, doğrulama ve test bölünmesi.
 - Scikit-learn ön işleme hatları (pipelines).
 - Sınıf dengesizliği altında değerlendirme.
-- Üç makine öğrenmesi algoritmasının karşılaştırılması.
+- Üç öznitelik seçimi yönteminin beş model ile, No-FS referansına karşı karşılaştırılması.
 - Nihai holdout değerlendirmesi ve hata analizi.
 - Tekrarlanabilir deney çıktıları ve model kaydı.
 
@@ -64,6 +64,11 @@ Projenin temel hedefleri şunlardır:
 
 Veri seti, ağ bağlantılarını ve etkinliklerini tanımlayan sayısal ve kategorik öznitelikleri içeren ağ trafiği kayıtlarından oluşur.
 
+### Kaynak
+
+- Resmî sayfa (UNSW Canberra): https://research.unsw.edu.au/projects/unsw-nb15-dataset
+- Atıf: bkz. [Kaynakça](#14-kaynakça), [1]. Kullanım koşulları için resmî sayfaya bakılmalıdır.
+
 ### Kaynak Dosyalar
 
 Projede aşağıdaki beş dosya kullanılmaktadır:
@@ -82,8 +87,11 @@ Projede aşağıdaki beş dosya kullanılmaktadır:
 |---|---:|
 | Ham kayıt sayısı | 2.540.047 |
 | Orijinal sütun sayısı | 49 |
-| Kaldırılan tekrar kayıt sayısı | 480.632 |
-| Temizleme sonrası kayıt sayısı | Yaklaşık 2.059.415 |
+| Kaldırılan tekrar kayıt sayısı | 480.633 (ham veride 480.632; tip düzeltmesinden sonra 1 kayıt daha) |
+| Temizleme sonrası kayıt sayısı | 2.059.414 |
+| Model girdisi öznitelik sayısı | 43 (40 sayısal + 3 kategorik) |
+| Eğitim / holdout test kayıt sayısı | 1.647.669 / 411.745 |
+| Temizleme sonrası saldırı oranı | Yaklaşık %4,84 |
 | Sınıflandırma türü | İkili Sınıflandırma (Binary Classification) |
 | Hedef sütun | `Label` |
 
@@ -120,7 +128,7 @@ Proje yapılandırılmış **17 aşamalı bir makine öğrenmesi iş akışını
 | 12 | Random Forest | Topluluk (ensemble) sınıflandırma modelinin eğitilmesi ve değerlendirilmesi |
 | 13 | Model Karşılaştırması | Doğrulama sonuçlarının birden fazla performans metriğiyle karşılaştırılması |
 | 14 | Nihai Model Eğitimi | Seçilen modelin tüm dış eğitim seti üzerinde yeniden eğitilmesi |
-| 15 | Nihai Test Değerlendirmesi | Nihai modelin dokunulmamış holdout test seti üzerinde değerlendirilmesi |
+| 15 | Nihai Test Değerlendirmesi | Nihai modelin holdout test seti üzerinde bir kez değerlendirilmesi |
 | 16 | Hata Analizi | Sınıflandırma hatalarının ve karışıklık matrisinin incelenmesi |
 | 17 | Tekrarlanabilirlik ve Proje Çıktıları | Metriklerin, grafiklerin, logların ve nihai modelin dışa aktarılması |
 
@@ -157,9 +165,9 @@ Bu riski azaltmak için birebir aynı öznitelik örüntüleri aynı gruba atanm
 Bölme stratejisi şu şekildedir:
 
 - Dış bölme (Outer split): %80 eğitim / %20 holdout test.
-- İç bölme (Inner split): eğitim ve doğrulama ayrımı.
+- İç doğrulama: yalnızca eğitim verisi üzerinde 3 katlı `StratifiedGroupKFold`.
 - Dış rastgelelik tohumu (`random_state`): `42`.
-- İç rastgelelik tohumu (`random_state`): `43`.
+- Çapraz doğrulama tohumu (`random_state`): `43`; model tohumu: `42`.
 
 İlgili bölümler arasında aynı grupların yer almadığından emin olmak için grup çakışması (group overlap) kontrol edilmiştir.
 
@@ -171,13 +179,13 @@ Hat, sayısal ve kategorik öznitelikleri ayrı ayrı işler:
 
 **Sayısal öznitelikler**
 - Medyan (median) ile eksik değer doldurma.
-- `StandardScaler` ile standartlaştırma.
+- `StandardScaler(with_mean=False)` ile ölçekleme (seyrek matris yapısını korumak için).
 
 **Kategorik öznitelikler**
 - En sık görülen değer (most frequent) ile eksik değer doldurma.
 - `OneHotEncoder` ile One-Hot kodlama.
 
-Ön işleme dönüşümleri yalnızca eğitim verisi üzerinde eğitilir (fit) ve ardından doğrulama ile test verilerine uygulanır.
+Ön işleme ve öznitelik seçimi aynı `Pipeline` içindedir; her katta yalnızca o katın eğitim bölümü üzerinde eğitilir (fit), ardından doğrulama ve test verilerine uygulanır.
 
 Bu yaklaşım, ön işleme kaynaklı veri sızıntısının önlenmesine yardımcı olur.
 
@@ -190,13 +198,35 @@ Bu yaklaşım, ön işleme kaynaklı veri sızıntısının önlenmesine yardım
 - Mutual Information
 - L1 Lasso Tabanlı Öznitelik Analizi
 
-Bu analizler; öznitelik dağılımları, ilişkileri ve önem düzeyleri hakkında ek içgörüler sunar.
+Bu analizler betimseldir; öznitelik dağılımları, ilişkileri ve önem düzeyleri hakkında ek içgörüler sunar.
+
+![Kategorik Öznitelik Hacmi ve Saldırı Oranları](results/shima/visualizations/eda_categorical_attack_rates.png)
+
+![Mutual Information En Önemli 20 Öznitelik](results/shima/visualizations/mutual_information_top20.png)
+
+<details>
+<summary><b>Sayısal Öznitelik Dağılımları (Normal vs. Attack) — Görseli Aç</b></summary>
+
+![Normal ve Saldırı Sayısal Öznitelik Dağılımları](results/shima/visualizations/eda_normal_vs_attack_distributions.png)
+
+</details>
+
+### 4.5. Öznitelik Seçimi (Feature Selection)
+
+One-Hot kodlama sonrası yaklaşık 203 sütun oluşur. Her üye bu sütunları farklı bir yöntemle azaltır:
+
+| Yöntem | Sorumlu | Uygulama | Seçilen öznitelik (kat başına) |
+|---|---|---|---:|
+| Tree-Based | FATIH ÖMER | `SelectFromModel(ExtraTreesClassifier, threshold="mean")` | 23 / 28 / 22 |
+| Mutual Information | SHIMA DELAVAR | `SelectKBest(mutual_info_classif, k=30)` | 30 / 30 / 30 |
+| L1 | MOHAMED ALHAMID | `SelectFromModel(LogisticRegression, L1, C=0.1)` | 36 / 30 / 31 |
+| No-FS (referans) | Ortak | Seçim yok | 203 / 203 / 204 |
 
 ---
 
 ## 5. Makine Öğrenmesi Modelleri
 
-Deneysel iş akışına dört yaklaşım dâhil edilmiştir:
+Deneysel iş akışına beş model dâhil edilmiştir:
 
 | Model | Amaç |
 |---|---|
@@ -204,6 +234,7 @@ Deneysel iş akışına dört yaklaşım dâhil edilmiştir:
 | Logistic Regression | Doğrusal sınıflandırma yaklaşımı |
 | Decision Tree | Doğrusal olmayan ağaç tabanlı sınıflandırma |
 | Random Forest | Topluluk öğrenmesi (Ensemble) yaklaşımı |
+| Extra Trees | Daha rastgele bölmeler kullanan ikinci topluluk yöntemi |
 
 Aday modeller aynı doğrulama stratejisi kullanılarak değerlendirilmiştir.
 
@@ -218,7 +249,8 @@ Aşağıdaki metrikler kullanılmıştır:
 | Accuracy | Genel sınıflandırma doğruluğu |
 | Precision | Saldırı olarak tahmin edilen kayıtların güvenilirliği |
 | Recall | Gerçek saldırıların tespit edilme oranı |
-| F1-Score | Precision ve Recall arasındaki denge |
+| F1-Score | Precision ve Recall arasındaki denge (saldırı sınıfı) |
+| F1-macro | İki sınıfın F1 değerlerinin eşit ağırlıklı ortalaması |
 | Balanced Accuracy | Her iki sınıfın ortalama recall değeri |
 | MCC | Sınıflandırma kalitesinin dengeli ölçüsü |
 | ROC-AUC | İki sınıfı birbirinden ayırma yeteneği |
@@ -230,60 +262,91 @@ Sınıf dengesizliği altında pozitif sınıf tespitini etkin biçimde değerle
 
 ## 6. Deney Sonuçları
 
-### 6.1. Doğrulama (Validation) Sonuçları
+### 6.1. Çapraz Doğrulama Sonuçları
 
-Aşağıdaki tablo üç aday modelin grup duyarlı doğrulama sonuçlarını göstermektedir:
+Aşağıdaki değerler yalnızca eğitim verisinde, 3 katlı `StratifiedGroupKFold` ile elde edilmiştir (ortalama ± standart sapma). Beş model içinde her öznitelik seçimi yönteminde en yüksek AP'ye Random Forest ulaşmıştır.
 
-| Model | Accuracy | Precision | Recall | F1-Score | Balanced Acc. | MCC | ROC-AUC | Average Precision | Eğitim Süresi |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Random Forest** | %98,58 | %77,64 | **%99,98** | %87,40 | **%99,25** | %87,44 | **0,9991** | **0,9832** | 124,73 sn |
-| Logistic Regression | %98,55 | %77,28 | %99,74 | %87,09 | %99,11 | %87,12 | 0,9973 | 0,9348 | 15,78 sn |
-| Decision Tree | **%99,00** | **%86,10** | %94,93 | **%90,30** | %97,07 | **%89,90** | 0,9735 | 0,9189 | 82,95 sn |
+| Öznitelik Seçimi | Random Forest | Average Precision | F1-macro | Recall | Precision | MCC | Öznitelik |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **Mutual Information** | **Ayarlı** | **0,9858 ± 0,0004** | **0,9423** | 0,9922 | **0,8081** | **0,8898** | 30 |
+| Mutual Information | Varsayılan | 0,9839 ± 0,0007 | 0,9371 | 0,9963 | 0,7899 | 0,8810 | 30 |
+| L1 | Ayarlı | 0,9838 ± 0,0010 | 0,9388 | 0,9948 | 0,7958 | 0,8838 | 32,3 |
+| Tree-Based | Ayarlı | 0,9833 ± 0,0011 | 0,9355 | 0,9971 | 0,7846 | 0,8782 | 24,3 |
+| L1 | Varsayılan | 0,9823 ± 0,0013 | 0,9356 | 0,9974 | 0,7846 | 0,8784 | 32,3 |
+| No-FS (referans) | Varsayılan | 0,9818 ± 0,0010 | 0,9324 | **0,9998** | 0,7736 | 0,8729 | 203,3 |
+| Tree-Based | Varsayılan | 0,9817 ± 0,0010 | 0,9340 | 0,9986 | 0,7791 | 0,8756 | 24,3 |
+
+Tüm modellerin tablosu: [`final_all_models_cv_comparison.csv`](results/final_comparison/final_all_models_cv_comparison.csv).
+
+![Öznitelik Seçimi Yöntemlerine Göre Random Forest 3-Katlı CV Karşılaştırması](results/final_comparison/final_rf_cv_comparison.png)
 
 ### 6.2. Model Seçimi
 
-**Random Forest**, **0,9832** ile en yüksek **Average Precision** skoruna ulaşarak nihai model olarak seçilmiştir.
+En yüksek CV AP kuralına göre **Mutual Information + ayarlanmış Random Forest** seçilmiştir. Seçimde holdout verisi kullanılmamıştır.
 
-Ayrıca şu sonuçları elde etmiştir:
+- **Ayarlar:** `n_estimators=60`, `max_depth=30`, `min_samples_leaf=10`, `min_samples_split=5`, `max_features=0.3`.
+- **Overfitting:** Ortalama eğitim–doğrulama AP farkı 0,0077'dir; ekibin 0,02 sınırının altındadır.
+- **Ödünleşim:** Seçilen model daha az yanlış alarm verir, ancak varsayılan modellerden biraz daha fazla saldırı kaçırır.
+- **Sınırlılıklar:** Yöntemler arası farklar küçüktür, yalnızca 3 kat vardır, ayarlı skorlar ayarın seçildiği katlardan gelir ve ayarlı bir No-FS modeli çalıştırılmamıştır.
 
-- ROC-AUC: 0,9991
-- Recall: %99,98
-- Balanced Accuracy: %99,25
-
-Decision Tree doğrulama verisinde daha yüksek Accuracy ve F1-Score elde etse de, Random Forest daha güçlü Average Precision ve Recall performansı sunmaktadır.
-
-Saldırı tespitinde kötü amaçlı ağ trafiğini kaçırmak kritik bir endişe olduğundan, bu sonuçlar projenin birincil seçim kriteri altında Random Forest modelini tercih edilen aday hâline getirmiştir.
+Ayrıntılı yorum: [`results/final_comparison/README.md`](results/final_comparison/README.md).
 
 ### 6.3. Nihai Holdout Test Sonuçları
 
-Seçilen Random Forest modeli, tüm dış eğitim seti kullanılarak yeniden eğitilmiş ve daha önce hiç dokunulmamış holdout test seti üzerinde değerlendirilmiştir.
+Seçilen model tüm eğitim setiyle (1.647.669 kayıt) yeniden eğitilmiş ve holdout test setinde bir kez değerlendirilmiştir.
 
-| Metrik | Nihai Test Sonucu |
+| Metrik | Holdout Sonucu |
 |---|---:|
-| Accuracy | %98,60 |
-| Precision | %77,54 |
-| Recall | **%99,98** |
-| F1-Score | %87,34 |
-| Balanced Accuracy | **%99,25** |
-| MCC | %87,39 |
-| ROC-AUC | **0,9991** |
-| Average Precision | **0,9825** |
-| Nihai Eğitim Süresi | 393,05 sn |
+| Average Precision | **0,9869** |
+| ROC-AUC | 0,9993 |
+| F1-macro | 0,9440 |
+| F1-Score (Attack) | 0,8940 |
+| Precision (Attack) | 0,8126 |
+| Recall (Attack) | 0,9934 |
+| Balanced Accuracy | 0,9909 |
+| MCC | 0,8930 |
+| Accuracy | 0,9886 |
 
-### 6.4. Karışıklık Matrisi (Confusion Matrix)
+### 6.4. Karışıklık Matrisi ve Hata Analizi
 
-Nihai holdout test seti **411.745 kayıt** içermektedir.
+Holdout test seti **411.745 kayıt** içerir.
 
 | Gerçek / Tahmin | Normal | Attack |
 |---|---:|---:|
-| **Normal** | 386.047 | 5.772 |
-| **Attack** | 4 | 19.922 |
+| **Normal** | 387.254 | 4.565 |
+| **Attack** | 131 | 19.795 |
 
-Model, **19.926** gerçek saldırı kaydından **19.922**'sini doğru şekilde tespit etmiştir.
+Model **19.926** saldırının **19.795**'ini tespit etmiş, **131**'ini kaçırmıştır. Kaçırılanların 90'ı Fuzzers, 30'u Analysis türündedir. Alarmların yaklaşık %18,7'si yanlıştır.
 
-Yalnızca **4** saldırı kaydı normal olarak sınıflandırılmış ve yaklaşık **%99,98** Recall değerine ulaşılmıştır.
+Model kararlarında `sttl` ve `ct_state_ttl` baskındır (Gini öneminin yaklaşık %57'si). Bu örüntü veri setinin üretildiği ortama özgü olabilir; sonuçlar üretim ortamı garantisi olarak yorumlanmamalıdır.
 
-Bu sonuçlar projenin holdout test seti üzerinde güçlü bir tespit performansına işaret etmektedir. Sonuçlar, üretim ortamı (production-level) saldırı tespiti garantisi olarak değil, bu veri seti ve deneysel değerlendirme kapsamı içinde yorumlanmalıdır.
+### 6.5. Tarihsel No-FS Sonucu
+
+İlk aşamada seçilen No-FS Random Forest aynı holdout satırlarında AP 0,9825, Precision 0,7754 ve Recall 0,9998 elde etmişti (FP 5.772, FN 4). Bu sonuç [`results/legacy_no_fs/`](results/legacy_no_fs/) altında arşivlenmiştir ve nihai sonuç değildir. Holdout daha önce bu model için kullanıldığından, proje açısından tamamen el değmemiş sayılamaz; ancak nihai modelin seçiminde kullanılmamıştır.
+
+### 6.6. Ekip Bazlı Görsel Karşılaştırmalar
+
+#### Mutual Information (MI-FS — Seçilen Yöntem)
+
+![MI-FS Beş Model Average Precision Karşılaştırması](results/shima/visualizations/shima_mi_fs_ap_comparison.png)
+
+![MI-FS 3-Katlı Out-of-Fold Karışıklık Matrisleri](results/shima/visualizations/shima_mi_fs_confusion_matrices.png)
+
+<details>
+<summary><b>Tree-Based FS (FATIH ÖMER) — Beş Model Karşılaştırması ve Overfitting Analizi</b></summary>
+
+![Tree-FS Beş Model Birincil Metrik Karşılaştırması](results/fatih/visualizations/fig1_model_comparison_primary_metrics.png)
+
+![Tree-FS Ayarlı Random Forest Overfitting Analizi](results/fatih/visualizations/fig7_overfitting_analysis.png)
+
+</details>
+
+<details>
+<summary><b>L1 FS (MOHAMED ALHAMID) — Beş Model Karşılaştırması</b></summary>
+
+![L1-FS Beş Model Birincil Metrik Karşılaştırması](results/mohamed/visualizations/fig1_l1_model_comparison_primary_metrics.png)
+
+</details>
 
 ---
 
@@ -291,13 +354,13 @@ Bu sonuçlar projenin holdout test seti üzerinde güçlü bir tespit performans
 
 Bu proje üç ekip üyesi tarafından iş birliği içinde geliştirilmiştir:
 
-| Ekip Üyesi | Ana Sorumluluklar |
-|---|---|
-| **FATIH ÖMER** | Veri seti birleştirme, veri kalitesi değerlendirmesi, temizleme, öznitelik envanteri, sızıntı önleme, grup duyarlı bölme, ön işleme hattı ve Random Forest |
-| **SHIMA DELAVAR** | Sınıf dengesizliği ve aykırı değer analizi, varyans ve korelasyon analizi, Mutual Information, L1 Lasso ve Decision Tree |
-| **MOHAMED ALHAMID** | Çoğunluk sınıfı referans modeli, Logistic Regression, model karşılaştırması, nihai model seçimi, holdout test değerlendirmesi, hata analizi ve model dışa aktarımı |
+| Ekip Üyesi | Notebook Dosyaları | Ana Sorumluluklar |
+|---|---|---|
+| **FATIH ÖMER** | `notebooks/FATIH_OMER/FATIH_DATA_PREPARATION.ipynb`<br>`notebooks/FATIH_OMER/FATIH_TREE_FEATURE_SELECTION.ipynb` | Veri seti birleştirme, veri kalitesi değerlendirmesi, temizleme, öznitelik envanteri, sızıntı önleme, grup duyarlı bölme, ön işleme hattı, Tree-Based Feature Selection, Random Forest Tuning ve Overfitting Analizi |
+| **SHIMA DELAVAR** | `notebooks/SHIMA_DELAVAR/SHIMA_EDA.ipynb`<br>`notebooks/SHIMA_DELAVAR/SHIMA_MUTUAL_INFORMATION.ipynb` | Keşifsel veri analizi (EDA), sınıf dengesizliği ve aykırı değer analizi, kategorik/sayısal dağılımlar, Mutual Information Feature Selection (MI-FS), 5 model değerlendirmesi, kararlılık/karşılaştırma analizleri, RF Tuning ve Overfitting Analizi |
+| **MOHAMED ALHAMID** | `notebooks/MOHAMED_ALHAMID/MOHAMED_L1_FEATURE_SELECTION.ipynb`<br>`notebooks/MOHAMED_ALHAMID/MOHAMED_MODEL_EVALUATION.ipynb` | Çoğunluk sınıfı referans modeli, L1 Feature Selection (5 model), Logistic Regression, model karşılaştırması, RF Tuning ve Overfitting Analizi, tarihsel No-FS holdout değerlendirmesi ve model dışa aktarımı |
 
-Uygulama ve deney sorumluluklarını düzenli tutmak amacıyla her ekip üyesi ayrı bir Jupyter Notebook üzerinde çalışmaktadır.
+Uygulama ve deney sorumluluklarını düzenli tutmak amacıyla ortak pipeline bileşenleri `src/` ile `notebooks/COMMON_PIPELINE.ipynb` içinde toplanmış, her ekip üyesinin çalışması kendi klasöründeki iki Jupyter Notebook dosyasına ayrılmıştır.
 
 ---
 
@@ -311,21 +374,31 @@ Cyber-Attack-Detection/
 │   └── processed/
 │
 ├── notebooks/
-│   ├── FATIH_OMER.ipynb
-│   ├── SHIMA_DELAVAR.ipynb
-│   ├── MOHAMED_ALHAMID.ipynb
-│   └── archive/
+│   ├── COMMON_PIPELINE.ipynb
+│   ├── FATIH_OMER/
+│   │   ├── FATIH_DATA_PREPARATION.ipynb
+│   │   └── FATIH_TREE_FEATURE_SELECTION.ipynb
+│   ├── SHIMA_DELAVAR/
+│   │   ├── SHIMA_EDA.ipynb
+│   │   └── SHIMA_MUTUAL_INFORMATION.ipynb
+│   └── MOHAMED_ALHAMID/
+│       ├── MOHAMED_L1_FEATURE_SELECTION.ipynb
+│       └── MOHAMED_MODEL_EVALUATION.ipynb
 │
 ├── results/
-│   ├── random/
-│   ├── decision/
-│   └── logistic/
+│   ├── fatih/
+│   ├── shima/
+│   ├── mohamed/
+│   ├── final_comparison/
+│   │   └── holdout/
+│   └── legacy_no_fs/
 │
 ├── models/
+│   ├── final_mutual_info_tuned_random_forest_pipeline.joblib
 │   └── selected_final_pipeline.joblib
 │
 ├── docs/
-│   └── PROJECT_SUMMARY.md
+│   └── PROJECT_DOCUMENTATION.md
 │
 ├── src/
 ├── report/
@@ -342,14 +415,16 @@ Cyber-Attack-Detection/
 |---|---|
 | `data/raw/` | Orijinal UNSW-NB15 veri seti dosyaları |
 | `data/processed/` | İşlenmiş veri setleri |
-| `notebooks/` | Ekip üyelerinin bireysel notebook dosyaları |
-| `results/random/` | Random Forest doğrulama çıktıları |
-| `results/decision/` | Decision Tree ve öznitelik analizi çıktıları |
-| `results/logistic/` | Logistic Regression, karşılaştırma ve nihai değerlendirme çıktıları |
-| `models/` | Kaydedilen nihai makine öğrenmesi hattı (pipeline) |
-| `docs/` | Proje dokümantasyonu |
-| `src/` | Ortak Python modülleri |
-| `report/` | Akademik proje raporu |
+| `notebooks/` | Ortak referans notebook (`COMMON_PIPELINE.ipynb`) ve ekip üyelerinin klasörlere ayrılmış notebook dosyaları |
+| `results/fatih/` | FATIH ÖMER Tree-Based Feature Selection, tuning, overfitting, gain ve görselleştirme çıktıları |
+| `results/shima/` | SHIMA DELAVAR EDA ve Mutual Information Feature Selection (MI-FS) değerlendirme, gain, görselleştirme, tuning ve overfitting çıktıları |
+| `results/mohamed/` | MOHAMED ALHAMID L1 Feature Selection değerlendirme, gain, görselleştirme, tuning ve overfitting çıktıları |
+| `results/final_comparison/` | Yöntemlerin nihai CV karşılaştırması, seçim kararı, yorum ve `holdout/` altında nihai test sonuçları |
+| `results/legacy_no_fs/` | Tarihsel No-FS doğrulama, karşılaştırma ve holdout arşiv çıktıları (`random/`, `decision/`, `logistic/`, `comparison_and_holdout/`) |
+| `models/` | `final_mutual_info_tuned_random_forest_pipeline.joblib` (nihai model) ve `selected_final_pipeline.joblib` (tarihsel No-FS modeli) |
+| `docs/` | Proje teknik dokümantasyonu ve veri sözlüğü (`PROJECT_DOCUMENTATION.md`) |
+| `src/` | Ortak Python modülleri (`config.py`, `data_loading.py`, `data_cleaning.py`, `data_split.py`, `preprocessing.py`, `feature_selection.py`, `models.py`, `evaluation.py`, `cv_pipeline.py`, `final_comparison.py`, `final_evaluation.py`) |
+| `report/` | Final raporu (Word ve PDF) |
 | `presentation/` | Proje sunum dosyaları |
 
 Büyük ham veri setleri ve eğitilmiş model dosyaları `.gitignore` aracılığıyla Git takibinden hariç tutulmuştur.
@@ -360,10 +435,11 @@ Büyük ham veri setleri ve eğitilmiş model dosyaları `.gitignore` aracılı�
 
 ### Gereksinimler
 
-- Python 3.13+
+- Python 3.12 veya üzeri (nihai model Python 3.12.10 ile eğitildi)
 - Jupyter Notebook
 - VS Code (önerilen)
 - `requirements.txt` içinde listelenen gerekli Python paketleri
+- Kayıtlı `.joblib` modellerini yüklemek için scikit-learn 1.8.0 (modellerin kaydedildiği sürüm)
 
 ### 1. Depoyu Klonlayın
 
@@ -399,13 +475,23 @@ NUSW-NB15_features.csv
 
 ### 4. Notebook Dosyalarını Çalıştırın
 
-Projeyi VS Code içinde açın, uygun Python çekirdeğini (kernel) seçin ve notebook dosyalarını şu sırayla çalıştırın:
+Projeyi VS Code içinde açın, uygun Python çekirdeğini (kernel) seçin ve ilgili ekip notebook dosyalarını kontrollü biçimde (tarihsel arşiv bölümleri içeren dosyalarda `Run All` kullanmadan) çalıştırın:
 
-1. `FATIH_OMER.ipynb` — Veri birleştirme, temizleme, bölme, ön işleme ve Random Forest.
-2. `SHIMA_DELAVAR.ipynb` — Öznitelik analizi ve Decision Tree.
-3. `MOHAMED_ALHAMID.ipynb` — Referans model, Logistic Regression, model karşılaştırması ve nihai holdout değerlendirmesi.
+1. **`notebooks/FATIH_OMER/`** — `FATIH_DATA_PREPARATION.ipynb` (veri hazırlama ve grup duyarlı bölme) ve `FATIH_TREE_FEATURE_SELECTION.ipynb` (Tree-Based FS, tuning ve overfitting).
+2. **`notebooks/SHIMA_DELAVAR/`** — `SHIMA_EDA.ipynb` (EDA analizleri ve görseller) ve `SHIMA_MUTUAL_INFORMATION.ipynb` (MI-FS değerlendirmesi, kararlılık, karşılaştırmalar, tuning ve overfitting).
+3. **`notebooks/MOHAMED_ALHAMID/`** — `MOHAMED_L1_FEATURE_SELECTION.ipynb` (L1-FS 5 model değerlendirmesi) ve `MOHAMED_MODEL_EVALUATION.ipynb` (RF tuning, overfitting ve tarihsel No-FS değerlendirmesi).
+4. **`notebooks/COMMON_PIPELINE.ipynb`** — Ortak doğrulama referansı ve `src/` modüllerinin kaynak pipeline'ı.
 
-Notebook dosyaları ilgili çıktılarını `results/` klasörüne otomatik olarak üretir.
+Notebook dosyaları ilgili çıktılarını `results/` altındaki ekip klasörlerine (`results/fatih/`, `results/shima/`, `results/mohamed/`) kaydeder.
+
+### 5. Nihai Karşılaştırma ve Değerlendirme
+
+```bash
+python -m src.final_comparison
+python -m src.final_evaluation
+```
+
+İlk komut kayıtlı CV sonuçlarını okuyup kazananı belirler; model eğitmez. İkinci komut kazananı eğitir ve holdout üzerinde değerlendirir. Çıktılar zaten varsa ikinci komut çalışmayı reddeder; böylece holdout değerlendirmesi yanlışlıkla tekrarlanmaz.
 
 ---
 
@@ -418,7 +504,7 @@ Her ekip üyesi ayrı bir özellik dalı (feature branch) üzerinde çalışır:
 | Branch | Sorumluluk |
 |---|---|
 | `feat/fatih-preprocessing-rf` | Veri hazırlama ve Random Forest |
-| `feat/shima-eda-dt` | Öznitelik analizi ve Decision Tree |
+| `feat/shima-feature-analysis-dt` | Öznitelik analizi ve Decision Tree |
 | `feat/mohamed-lr-final-eval` | Logistic Regression ve nihai değerlendirme |
 
 Değişiklikler, **Pull Request** aracılığıyla incelenir ve `main` dalına birleştirilir.
@@ -446,7 +532,7 @@ Bu iş akışı; kod düzenini korumaya, bireysel katkıları izlemeye ve birle�
 Projeyi genişletmek için olası yönelimler şunlardır:
 
 - Ek makine öğrenmesi algoritmalarının test edilmesi.
-- Hiperparametre optimizasyonu.
+- Daha geniş bütçeli ve iç içe (nested) çapraz doğrulamalı hiperparametre optimizasyonu.
 - Farklı ağ trafiği veri setleri üzerinde performans değerlendirmesi.
 - Kavram kayması (concept drift) ve değişen saldırı örüntülerinin incelenmesi.
 - Büyük ölçekli trafik için çıkarım (inference) verimliliğinin artırılması.
@@ -462,11 +548,17 @@ Projeyi genişletmek için olası yönelimler şunlardır:
 **Alan:** Siber Güvenlik / Ağ Saldırı Tespiti  
 **Görev:** İkili Sınıflandırma (Binary Classification)  
 **Veri Seti:** UNSW-NB15  
-**Ana Model:** Random Forest  
+**Nihai Model:** Mutual Information (30 öznitelik) + ayarlanmış Random Forest  
 **Birincil Seçim Metriği:** Average Precision (AP)
 
 **GitHub Deposu:**  
 https://github.com/fatihomar/Cyber-Attack-Detection
+
+---
+
+## 14. Kaynakça
+
+[1] N. Moustafa and J. Slay, "UNSW-NB15: a comprehensive data set for network intrusion detection systems (UNSW-NB15 network data set)," in *2015 Military Communications and Information Systems Conference (MilCIS)*, 2015, pp. 1–6, doi: [10.1109/MilCIS.2015.7348942](https://doi.org/10.1109/MilCIS.2015.7348942).
 
 ---
 

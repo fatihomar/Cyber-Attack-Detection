@@ -1,0 +1,82 @@
+{
+  "selection_rule": "Highest mean 3-fold CV Average Precision; ties at 4 decimals broken by F1-macro, then by fewer selected features.",
+  "data_used": "Saved 3-fold StratifiedGroupKFold CV results on X_train only; holdout not accessed.",
+  "seeds": {
+    "OUTER_SEED": 42,
+    "CV_SEED": 43,
+    "MODEL_SEED": 42
+  },
+  "winner": {
+    "feature_selection": "Mutual Information",
+    "fs_method": "mutual_info",
+    "member": "SHIMA DELAVAR",
+    "model_key": "random_forest",
+    "variant": "Tuned",
+    "model_overrides": {
+      "max_depth": 30,
+      "max_features": 0.3,
+      "min_samples_leaf": 10,
+      "min_samples_split": 5,
+      "n_estimators": 60
+    },
+    "cv_metrics": {
+      "Accuracy": {
+        "mean": 0.9882239697414955,
+        "std_ddof1": 0.00016816448631376692
+      },
+      "Precision (Attack)": {
+        "mean": 0.8081390406051746,
+        "std_ddof1": 0.002463502482224388
+      },
+      "Recall (Attack)": {
+        "mean": 0.9921597749231009,
+        "std_ddof1": 0.001187788925993688
+      },
+      "F1 (Attack)": {
+        "mean": 0.8907424011128103,
+        "std_ddof1": 0.0013746551833042347
+      },
+      "F1-macro": {
+        "mean": 0.9422594994236085,
+        "std_ddof1": 0.0007319158702637132
+      },
+      "Balanced Accuracy": {
+        "mean": 0.9900918214663785,
+        "std_ddof1": 0.0005555897284130698
+      },
+      "MCC": {
+        "mean": 0.8897908790297576,
+        "std_ddof1": 0.0013215650927837649
+      },
+      "ROC-AUC": {
+        "mean": 0.9992351126639542,
+        "std_ddof1": 3.056240740009318e-05
+      },
+      "Average Precision": {
+        "mean": 0.9857887484060376,
+        "std_ddof1": 0.00044443359839771586
+      }
+    },
+    "selected_features_mean": 30.0
+  },
+  "runner_up": {
+    "feature_selection": "Mutual Information",
+    "variant": "Default",
+    "average_precision": {
+      "mean": 0.9839022485050434,
+      "std_ddof1": 0.0006573904580329029
+    },
+    "ap_margin_winner_minus_runner_up": 0.0018864999009942096,
+    "paired_fold_ap_differences": [
+      0.001905,
+      0.002144,
+      0.001611
+    ]
+  },
+  "caveats": [
+    "Tuned scores were measured on the folds used for the search and are optimistically biased.",
+    "No tuned No-FS Random Forest exists, so No-FS is compared at default settings only.",
+    "No-FS values are available to 4 decimals only.",
+    "Three folds do not support a statistical significance claim; differences are descriptive."
+  ]
+}

@@ -1,0 +1,6 @@
+Model,Model Key,FS Method,TN,FP,FN,TP
+Random Forest,random_forest,tree,1545373,22579,109,79608
+Extra Trees,extra_trees,tree,1544557,23395,18,79699
+Decision Tree,decision_tree,tree,1553777,14175,4552,75165
+Logistic Regression,logistic_regression,tree,1542192,25760,193,79524
+Dummy Classifier,dummy,bypassed,1567952,0,79717,0

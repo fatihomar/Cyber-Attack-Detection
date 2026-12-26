@@ -1,0 +1,4 @@
+Metric,Train Mean,Train Std,Val Mean,Val Std,Gap (Train - Val) Mean,Gap (Train - Val) Std,Train (Mean ± Std),Validation (Mean ± Std),Gap (Mean ± Std),Diagnostic Assessment
+Average Precision,0.990772,0.001575,0.983347,0.001125,0.007425,0.000652,0.9908 ± 0.0016,0.9833 ± 0.0011,+0.0074 ± 0.0007,Well-generalized (negligible train-val gap <= 0.02)
+F1-macro,0.938251,0.003463,0.935527,0.002305,0.002724,0.00177,0.9383 ± 0.0035,0.9355 ± 0.0023,+0.0027 ± 0.0018,Well-generalized (negligible train-val gap <= 0.02)
+ROC-AUC,0.999518,8.2e-05,0.999114,5.3e-05,0.000404,4.3e-05,0.9995 ± 0.0001,0.9991 ± 0.0001,+0.0004 ± 0.0000,Well-generalized (negligible train-val gap <= 0.02)
