@@ -1,0 +1,6 @@
+Metric,Default RF (MI-FS) Mean,Default RF (MI-FS) Std,Tuned RF (MI-FS) Mean,Tuned RF (MI-FS) Std,Delta (Tuned - Default),Percent Change (%)
+Average Precision,0.983902,0.000657,0.985789,0.000363,0.001886,0.19
+F1-macro,0.93714,0.0007,0.942259,0.000598,0.00512,0.55
+ROC-AUC,0.999151,3e-05,0.999235,2.5e-05,8.4e-05,0.01
+Recall (Attack),0.996312,0.000471,0.99216,0.00097,-0.004152,-0.42
+Precision (Attack),0.789866,0.002151,0.808139,0.002011,0.018273,2.31
