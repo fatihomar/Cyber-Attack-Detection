@@ -1,0 +1,32 @@
+Feature,Feature Type,Fold 1,Fold 2,Fold 3,Selection Count,Selection Rate (%),Stability Tier
+cat__state_INT,Categorical (OHE),1,1,1,3,100.0,3/3 Folds
+num__Dintpkt,Numerical,1,1,1,3,100.0,3/3 Folds
+num__Djit,Numerical,1,1,1,3,100.0,3/3 Folds
+num__Dload,Numerical,1,1,1,3,100.0,3/3 Folds
+num__Dpkts,Numerical,1,1,1,3,100.0,3/3 Folds
+num__Sintpkt,Numerical,1,1,1,3,100.0,3/3 Folds
+num__Sjit,Numerical,1,1,1,3,100.0,3/3 Folds
+num__Sload,Numerical,1,1,1,3,100.0,3/3 Folds
+num__Spkts,Numerical,1,1,1,3,100.0,3/3 Folds
+num__ackdat,Numerical,1,1,1,3,100.0,3/3 Folds
+num__ct_dst_ltm,Numerical,1,1,1,3,100.0,3/3 Folds
+num__ct_dst_sport_ltm,Numerical,1,1,1,3,100.0,3/3 Folds
+num__ct_src__ltm,Numerical,1,1,1,3,100.0,3/3 Folds
+num__ct_srv_dst,Numerical,1,1,1,3,100.0,3/3 Folds
+num__ct_srv_src,Numerical,1,1,1,3,100.0,3/3 Folds
+num__ct_state_ttl,Numerical,1,1,1,3,100.0,3/3 Folds
+num__dbytes,Numerical,1,1,1,3,100.0,3/3 Folds
+num__dloss,Numerical,1,1,1,3,100.0,3/3 Folds
+num__dmeansz,Numerical,1,1,1,3,100.0,3/3 Folds
+num__dsport,Numerical,1,1,1,3,100.0,3/3 Folds
+num__dttl,Numerical,1,1,1,3,100.0,3/3 Folds
+num__dur,Numerical,1,1,1,3,100.0,3/3 Folds
+num__sbytes,Numerical,1,1,1,3,100.0,3/3 Folds
+num__sloss,Numerical,1,1,1,3,100.0,3/3 Folds
+num__smeansz,Numerical,1,1,1,3,100.0,3/3 Folds
+num__sport,Numerical,1,1,1,3,100.0,3/3 Folds
+num__sttl,Numerical,1,1,1,3,100.0,3/3 Folds
+num__synack,Numerical,1,1,1,3,100.0,3/3 Folds
+num__tcprtt,Numerical,1,1,1,3,100.0,3/3 Folds
+num__ct_dst_src_ltm,Numerical,1,0,1,2,66.67,2/3 Folds
+num__ct_src_dport_ltm,Numerical,0,1,0,1,33.33,1/3 Folds
