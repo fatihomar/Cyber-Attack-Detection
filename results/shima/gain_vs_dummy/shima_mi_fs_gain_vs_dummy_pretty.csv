@@ -1,0 +1,5 @@
+Model,Model Key,FS Method,Average Precision Gain,ROC-AUC Gain,F1-macro Gain,F1 (Attack) Gain,Recall (Attack) Gain,MCC Gain,Balanced Accuracy Gain
+Random Forest,random_forest,mutual_info,+0.9355 (+1933.63%),+0.4992 (+99.83%),+0.4495 (+92.19%),+0.8812 (Abs only),+0.9963 (Abs only),+0.8810 (Abs only),+0.4914 (+98.28%)
+Extra Trees,extra_trees,mutual_info,+0.9262 (+1914.41%),+0.4987 (+99.74%),+0.4443 (+91.12%),+0.8714 (Abs only),+0.9999 (Abs only),+0.8720 (Abs only),+0.4925 (+98.49%)
+Decision Tree,decision_tree,mutual_info,+0.8573 (+1772.00%),+0.4690 (+93.80%),+0.4588 (+94.09%),+0.8982 (Abs only),+0.9405 (Abs only),+0.8938 (Abs only),+0.4663 (+93.27%)
+Logistic Regression,logistic_regression,mutual_info,+0.7924 (+1637.91%),+0.4940 (+98.80%),+0.4288 (+87.94%),+0.8423 (Abs only),+0.9950 (Abs only),+0.8442 (Abs only),+0.4882 (+97.63%)

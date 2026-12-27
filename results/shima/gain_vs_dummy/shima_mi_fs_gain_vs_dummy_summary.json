@@ -1,0 +1,387 @@
+{
+  "stage": "Section 6 \u2014 SHIMA MI-FS Gain vs. Dummy Baseline",
+  "source_file": "results/shima/evaluation/shima_mi_fs_summary.csv",
+  "dummy_baseline": {
+    "Average Precision": {
+      "mean": 0.048382,
+      "std": 1e-06
+    },
+    "ROC-AUC": {
+      "mean": 0.5,
+      "std": 0.0
+    },
+    "F1-macro": {
+      "mean": 0.487605,
+      "std": 0.0
+    },
+    "F1 (Attack)": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "Recall (Attack)": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "MCC": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "Balanced Accuracy": {
+      "mean": 0.5,
+      "std": 0.0
+    }
+  },
+  "metrics": [
+    "Average Precision",
+    "ROC-AUC",
+    "F1-macro",
+    "F1 (Attack)",
+    "Recall (Attack)",
+    "MCC",
+    "Balanced Accuracy"
+  ],
+  "undefined_relative_gain_metrics": [
+    "F1 (Attack)",
+    "Recall (Attack)",
+    "MCC"
+  ],
+  "note": "Relative percentage gain is mathematically undefined (division by zero) when DummyClassifier scores 0.0000 (F1 (Attack), Recall (Attack), MCC). Those fields are stored as JSON null and interpreted strictly via Absolute Gain.",
+  "comparisons": [
+    {
+      "Model": "Random Forest",
+      "Model Key": "random_forest",
+      "FS Method": "mutual_info",
+      "Metric": "Average Precision",
+      "Dummy Mean": 0.048382,
+      "Dummy Std": 1e-06,
+      "Model Mean": 0.983902,
+      "Model Std": 0.000657,
+      "Absolute Gain": 0.935521,
+      "Relative Gain (%)": 1933.63
+    },
+    {
+      "Model": "Random Forest",
+      "Model Key": "random_forest",
+      "FS Method": "mutual_info",
+      "Metric": "ROC-AUC",
+      "Dummy Mean": 0.5,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.999151,
+      "Model Std": 3e-05,
+      "Absolute Gain": 0.499151,
+      "Relative Gain (%)": 99.83
+    },
+    {
+      "Model": "Random Forest",
+      "Model Key": "random_forest",
+      "FS Method": "mutual_info",
+      "Metric": "F1-macro",
+      "Dummy Mean": 0.487605,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.93714,
+      "Model Std": 0.0007,
+      "Absolute Gain": 0.449535,
+      "Relative Gain (%)": 92.19
+    },
+    {
+      "Model": "Random Forest",
+      "Model Key": "random_forest",
+      "FS Method": "mutual_info",
+      "Metric": "F1 (Attack)",
+      "Dummy Mean": 0.0,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.881157,
+      "Model Std": 0.001313,
+      "Absolute Gain": 0.881157,
+      "Relative Gain (%)": null
+    },
+    {
+      "Model": "Random Forest",
+      "Model Key": "random_forest",
+      "FS Method": "mutual_info",
+      "Metric": "Recall (Attack)",
+      "Dummy Mean": 0.0,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.996312,
+      "Model Std": 0.000471,
+      "Absolute Gain": 0.996312,
+      "Relative Gain (%)": null
+    },
+    {
+      "Model": "Random Forest",
+      "Model Key": "random_forest",
+      "FS Method": "mutual_info",
+      "Metric": "MCC",
+      "Dummy Mean": 0.0,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.880977,
+      "Model Std": 0.001251,
+      "Absolute Gain": 0.880977,
+      "Relative Gain (%)": null
+    },
+    {
+      "Model": "Random Forest",
+      "Model Key": "random_forest",
+      "FS Method": "mutual_info",
+      "Metric": "Balanced Accuracy",
+      "Dummy Mean": 0.5,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.991418,
+      "Model Std": 0.000231,
+      "Absolute Gain": 0.491418,
+      "Relative Gain (%)": 98.28
+    },
+    {
+      "Model": "Extra Trees",
+      "Model Key": "extra_trees",
+      "FS Method": "mutual_info",
+      "Metric": "Average Precision",
+      "Dummy Mean": 0.048382,
+      "Dummy Std": 1e-06,
+      "Model Mean": 0.974603,
+      "Model Std": 0.001353,
+      "Absolute Gain": 0.926222,
+      "Relative Gain (%)": 1914.41
+    },
+    {
+      "Model": "Extra Trees",
+      "Model Key": "extra_trees",
+      "FS Method": "mutual_info",
+      "Metric": "ROC-AUC",
+      "Dummy Mean": 0.5,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.998683,
+      "Model Std": 5.3e-05,
+      "Absolute Gain": 0.498683,
+      "Relative Gain (%)": 99.74
+    },
+    {
+      "Model": "Extra Trees",
+      "Model Key": "extra_trees",
+      "FS Method": "mutual_info",
+      "Metric": "F1-macro",
+      "Dummy Mean": 0.487605,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.931908,
+      "Model Std": 0.001335,
+      "Absolute Gain": 0.444303,
+      "Relative Gain (%)": 91.12
+    },
+    {
+      "Model": "Extra Trees",
+      "Model Key": "extra_trees",
+      "FS Method": "mutual_info",
+      "Metric": "F1 (Attack)",
+      "Dummy Mean": 0.0,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.871376,
+      "Model Std": 0.0025,
+      "Absolute Gain": 0.871376,
+      "Relative Gain (%)": null
+    },
+    {
+      "Model": "Extra Trees",
+      "Model Key": "extra_trees",
+      "FS Method": "mutual_info",
+      "Metric": "Recall (Attack)",
+      "Dummy Mean": 0.0,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.999912,
+      "Model Std": 2.2e-05,
+      "Absolute Gain": 0.999912,
+      "Relative Gain (%)": null
+    },
+    {
+      "Model": "Extra Trees",
+      "Model Key": "extra_trees",
+      "FS Method": "mutual_info",
+      "Metric": "MCC",
+      "Dummy Mean": 0.0,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.872048,
+      "Model Std": 0.002367,
+      "Absolute Gain": 0.872048,
+      "Relative Gain (%)": null
+    },
+    {
+      "Model": "Extra Trees",
+      "Model Key": "extra_trees",
+      "FS Method": "mutual_info",
+      "Metric": "Balanced Accuracy",
+      "Dummy Mean": 0.5,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.992454,
+      "Model Std": 0.000177,
+      "Absolute Gain": 0.492454,
+      "Relative Gain (%)": 98.49
+    },
+    {
+      "Model": "Decision Tree",
+      "Model Key": "decision_tree",
+      "FS Method": "mutual_info",
+      "Metric": "Average Precision",
+      "Dummy Mean": 0.048382,
+      "Dummy Std": 1e-06,
+      "Model Mean": 0.905705,
+      "Model Std": 0.006391,
+      "Absolute Gain": 0.857323,
+      "Relative Gain (%)": 1772.0
+    },
+    {
+      "Model": "Decision Tree",
+      "Model Key": "decision_tree",
+      "FS Method": "mutual_info",
+      "Metric": "ROC-AUC",
+      "Dummy Mean": 0.5,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.968998,
+      "Model Std": 0.001114,
+      "Absolute Gain": 0.468998,
+      "Relative Gain (%)": 93.8
+    },
+    {
+      "Model": "Decision Tree",
+      "Model Key": "decision_tree",
+      "FS Method": "mutual_info",
+      "Metric": "F1-macro",
+      "Dummy Mean": 0.487605,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.94637,
+      "Model Std": 0.000797,
+      "Absolute Gain": 0.458765,
+      "Relative Gain (%)": 94.09
+    },
+    {
+      "Model": "Decision Tree",
+      "Model Key": "decision_tree",
+      "FS Method": "mutual_info",
+      "Metric": "F1 (Attack)",
+      "Dummy Mean": 0.0,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.898174,
+      "Model Std": 0.001509,
+      "Absolute Gain": 0.898174,
+      "Relative Gain (%)": null
+    },
+    {
+      "Model": "Decision Tree",
+      "Model Key": "decision_tree",
+      "FS Method": "mutual_info",
+      "Metric": "Recall (Attack)",
+      "Dummy Mean": 0.0,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.940515,
+      "Model Std": 0.001999,
+      "Absolute Gain": 0.940515,
+      "Relative Gain (%)": null
+    },
+    {
+      "Model": "Decision Tree",
+      "Model Key": "decision_tree",
+      "FS Method": "mutual_info",
+      "Metric": "MCC",
+      "Dummy Mean": 0.0,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.893758,
+      "Model Std": 0.001563,
+      "Absolute Gain": 0.893758,
+      "Relative Gain (%)": null
+    },
+    {
+      "Model": "Decision Tree",
+      "Model Key": "decision_tree",
+      "FS Method": "mutual_info",
+      "Metric": "Balanced Accuracy",
+      "Dummy Mean": 0.5,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.966348,
+      "Model Std": 0.000978,
+      "Absolute Gain": 0.466348,
+      "Relative Gain (%)": 93.27
+    },
+    {
+      "Model": "Logistic Regression",
+      "Model Key": "logistic_regression",
+      "FS Method": "mutual_info",
+      "Metric": "Average Precision",
+      "Dummy Mean": 0.048382,
+      "Dummy Std": 1e-06,
+      "Model Mean": 0.84083,
+      "Model Std": 0.009657,
+      "Absolute Gain": 0.792448,
+      "Relative Gain (%)": 1637.91
+    },
+    {
+      "Model": "Logistic Regression",
+      "Model Key": "logistic_regression",
+      "FS Method": "mutual_info",
+      "Metric": "ROC-AUC",
+      "Dummy Mean": 0.5,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.993989,
+      "Model Std": 0.000235,
+      "Absolute Gain": 0.493989,
+      "Relative Gain (%)": 98.8
+    },
+    {
+      "Model": "Logistic Regression",
+      "Model Key": "logistic_regression",
+      "FS Method": "mutual_info",
+      "Metric": "F1-macro",
+      "Dummy Mean": 0.487605,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.916381,
+      "Model Std": 0.002146,
+      "Absolute Gain": 0.428777,
+      "Relative Gain (%)": 87.94
+    },
+    {
+      "Model": "Logistic Regression",
+      "Model Key": "logistic_regression",
+      "FS Method": "mutual_info",
+      "Metric": "F1 (Attack)",
+      "Dummy Mean": 0.0,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.842322,
+      "Model Std": 0.003991,
+      "Absolute Gain": 0.842322,
+      "Relative Gain (%)": null
+    },
+    {
+      "Model": "Logistic Regression",
+      "Model Key": "logistic_regression",
+      "FS Method": "mutual_info",
+      "Metric": "Recall (Attack)",
+      "Dummy Mean": 0.0,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.99502,
+      "Model Std": 0.001053,
+      "Absolute Gain": 0.99502,
+      "Relative Gain (%)": null
+    },
+    {
+      "Model": "Logistic Regression",
+      "Model Key": "logistic_regression",
+      "FS Method": "mutual_info",
+      "Metric": "MCC",
+      "Dummy Mean": 0.0,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.844233,
+      "Model Std": 0.003598,
+      "Absolute Gain": 0.844233,
+      "Relative Gain (%)": null
+    },
+    {
+      "Model": "Logistic Regression",
+      "Model Key": "logistic_regression",
+      "FS Method": "mutual_info",
+      "Metric": "Balanced Accuracy",
+      "Dummy Mean": 0.5,
+      "Dummy Std": 0.0,
+      "Model Mean": 0.988166,
+      "Model Std": 0.000249,
+      "Absolute Gain": 0.488166,
+      "Relative Gain (%)": 97.63
+    }
+  ]
+}

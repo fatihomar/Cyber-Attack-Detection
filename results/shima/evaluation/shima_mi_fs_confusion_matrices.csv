@@ -1,0 +1,6 @@
+Model,Model Key,FS Method,TN,FP,FN,TP
+Random Forest,random_forest,mutual_info,1546822,21130,294,79423
+Extra Trees,extra_trees,mutual_info,1544426,23526,7,79710
+Decision Tree,decision_tree,mutual_info,1555694,12258,4742,74975
+Logistic Regression,logistic_regression,mutual_info,1538649,29303,397,79320
+Dummy Classifier,dummy,bypassed,1567952,0,79717,0

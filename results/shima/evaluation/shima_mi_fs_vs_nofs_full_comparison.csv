@@ -1,0 +1,46 @@
+Model,Model Key,FS Method,Metric,No-FS Mean,No-FS Std,MI-FS Mean,MI-FS Std,Absolute Diff (MI - No-FS),Percent Change (%),No-FS Features,MI-FS Features,Feature Reduction (%)
+Random Forest,random_forest,mutual_info,Average Precision,0.9818,0.001,0.983902,0.000657,0.002102,0.21,203.33,30.0,85.25
+Random Forest,random_forest,mutual_info,ROC-AUC,0.999,0.0,0.999151,3e-05,0.000151,0.02,203.33,30.0,85.25
+Random Forest,random_forest,mutual_info,F1-macro,0.9324,0.0009,0.93714,0.0007,0.00474,0.51,203.33,30.0,85.25
+Random Forest,random_forest,mutual_info,F1 (Attack),0.8723,0.0017,0.881157,0.001313,0.008857,1.02,203.33,30.0,85.25
+Random Forest,random_forest,mutual_info,Precision (Attack),0.7736,0.0028,0.789866,0.002151,0.016266,2.1,203.33,30.0,85.25
+Random Forest,random_forest,mutual_info,Recall (Attack),0.9998,0.0001,0.996312,0.000471,-0.003488,-0.35,203.33,30.0,85.25
+Random Forest,random_forest,mutual_info,Balanced Accuracy,0.9925,0.0001,0.991418,0.000231,-0.001082,-0.11,203.33,30.0,85.25
+Random Forest,random_forest,mutual_info,MCC,0.8729,0.0017,0.880977,0.001251,0.008077,0.93,203.33,30.0,85.25
+Random Forest,random_forest,mutual_info,Accuracy,0.9858,0.0002,0.986997,0.000164,0.001197,0.12,203.33,30.0,85.25
+Extra Trees,extra_trees,mutual_info,Average Precision,0.9205,0.0136,0.974603,0.001353,0.054103,5.88,203.33,30.0,85.25
+Extra Trees,extra_trees,mutual_info,ROC-AUC,0.9965,0.0003,0.998683,5.3e-05,0.002183,0.22,203.33,30.0,85.25
+Extra Trees,extra_trees,mutual_info,F1-macro,0.9322,0.0009,0.931908,0.001335,-0.000292,-0.03,203.33,30.0,85.25
+Extra Trees,extra_trees,mutual_info,F1 (Attack),0.872,0.0017,0.871376,0.0025,-0.000624,-0.07,203.33,30.0,85.25
+Extra Trees,extra_trees,mutual_info,Precision (Attack),0.7731,0.0026,0.772128,0.00391,-0.000972,-0.13,203.33,30.0,85.25
+Extra Trees,extra_trees,mutual_info,Recall (Attack),0.9998,0.0001,0.999912,2.2e-05,0.000112,0.01,203.33,30.0,85.25
+Extra Trees,extra_trees,mutual_info,Balanced Accuracy,0.9925,0.0001,0.992454,0.000177,-4.6e-05,-0.0,203.33,30.0,85.25
+Extra Trees,extra_trees,mutual_info,MCC,0.8726,0.0016,0.872048,0.002367,-0.000552,-0.06,203.33,30.0,85.25
+Extra Trees,extra_trees,mutual_info,Accuracy,0.9858,0.0002,0.985717,0.000319,-8.3e-05,-0.01,203.33,30.0,85.25
+Decision Tree,decision_tree,mutual_info,Average Precision,0.9155,0.0102,0.905705,0.006391,-0.009795,-1.07,203.33,30.0,85.25
+Decision Tree,decision_tree,mutual_info,ROC-AUC,0.9717,0.0016,0.968998,0.001114,-0.002702,-0.28,203.33,30.0,85.25
+Decision Tree,decision_tree,mutual_info,F1-macro,0.947,0.0007,0.94637,0.000797,-0.00063,-0.07,203.33,30.0,85.25
+Decision Tree,decision_tree,mutual_info,F1 (Attack),0.8993,0.0014,0.898174,0.001509,-0.001126,-0.13,203.33,30.0,85.25
+Decision Tree,decision_tree,mutual_info,Precision (Attack),0.8573,0.0029,0.859486,0.002558,0.002186,0.25,203.33,30.0,85.25
+Decision Tree,decision_tree,mutual_info,Recall (Attack),0.9457,0.0028,0.940515,0.001999,-0.005185,-0.55,203.33,30.0,85.25
+Decision Tree,decision_tree,mutual_info,Balanced Accuracy,0.9689,0.0014,0.966348,0.000978,-0.002552,-0.26,203.33,30.0,85.25
+Decision Tree,decision_tree,mutual_info,MCC,0.8952,0.0015,0.893758,0.001563,-0.001442,-0.16,203.33,30.0,85.25
+Decision Tree,decision_tree,mutual_info,Accuracy,0.9898,0.0002,0.989682,0.000162,-0.000118,-0.01,203.33,30.0,85.25
+Logistic Regression,logistic_regression,mutual_info,Average Precision,0.9355,0.0018,0.84083,0.009657,-0.09467,-10.12,203.33,30.0,85.25
+Logistic Regression,logistic_regression,mutual_info,ROC-AUC,0.9973,0.0,0.993989,0.000235,-0.003311,-0.33,203.33,30.0,85.25
+Logistic Regression,logistic_regression,mutual_info,F1-macro,0.9307,0.0007,0.916381,0.002146,-0.014319,-1.54,203.33,30.0,85.25
+Logistic Regression,logistic_regression,mutual_info,F1 (Attack),0.8692,0.0014,0.842322,0.003991,-0.026878,-3.09,203.33,30.0,85.25
+Logistic Regression,logistic_regression,mutual_info,Precision (Attack),0.7698,0.0021,0.730275,0.00653,-0.039525,-5.13,203.33,30.0,85.25
+Logistic Regression,logistic_regression,mutual_info,Recall (Attack),0.998,0.0004,0.99502,0.001053,-0.00298,-0.3,203.33,30.0,85.25
+Logistic Regression,logistic_regression,mutual_info,Balanced Accuracy,0.9914,0.0002,0.988166,0.000249,-0.003234,-0.33,203.33,30.0,85.25
+Logistic Regression,logistic_regression,mutual_info,MCC,0.8698,0.0013,0.844233,0.003598,-0.025567,-2.94,203.33,30.0,85.25
+Logistic Regression,logistic_regression,mutual_info,Accuracy,0.9855,0.0002,0.981975,0.00056,-0.003525,-0.36,203.33,30.0,85.25
+Dummy Classifier,dummy,bypassed,Average Precision,0.0484,0.0,0.048382,1e-06,-1.8e-05,-0.04,0.0,0.0,
+Dummy Classifier,dummy,bypassed,ROC-AUC,0.5,0.0,0.5,0.0,0.0,0.0,0.0,0.0,
+Dummy Classifier,dummy,bypassed,F1-macro,0.4876,0.0,0.487605,0.0,5e-06,0.0,0.0,0.0,
+Dummy Classifier,dummy,bypassed,F1 (Attack),0.0,0.0,0.0,0.0,0.0,,0.0,0.0,
+Dummy Classifier,dummy,bypassed,Precision (Attack),0.0,0.0,0.0,0.0,0.0,,0.0,0.0,
+Dummy Classifier,dummy,bypassed,Recall (Attack),0.0,0.0,0.0,0.0,0.0,,0.0,0.0,
+Dummy Classifier,dummy,bypassed,Balanced Accuracy,0.5,0.0,0.5,0.0,0.0,0.0,0.0,0.0,
+Dummy Classifier,dummy,bypassed,MCC,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,
+Dummy Classifier,dummy,bypassed,Accuracy,0.9516,0.0,0.951618,1e-06,1.8e-05,0.0,0.0,0.0,
