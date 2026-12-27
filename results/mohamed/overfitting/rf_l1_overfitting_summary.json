@@ -1,0 +1,119 @@
+{
+  "stage": "Section 15 \u2014 L1 Random Forest Overfitting Analysis (Default & Tuned RF)",
+  "tuned_rf_overrides": {
+    "max_depth": 30,
+    "max_features": 0.3,
+    "min_samples_leaf": 10,
+    "min_samples_split": 5,
+    "n_estimators": 60
+  },
+  "summary": [
+    {
+      "Variant": "Default RF (L1-FS)",
+      "Metric": "Average Precision",
+      "Train Mean": 0.992456,
+      "Train Std": 0.000939,
+      "Val Mean": 0.982286,
+      "Val Std": 0.001324,
+      "Gap (Train - Val) Mean": 0.010169,
+      "Gap (Train - Val) Std": 0.000638,
+      "Train (Mean \u00b1 Std)": "0.9925 \u00b1 0.0009",
+      "Validation (Mean \u00b1 Std)": "0.9823 \u00b1 0.0013",
+      "Gap (Mean \u00b1 Std)": "+0.0102 \u00b1 0.0006",
+      "Diagnostic Assessment": "Well-generalized (negligible train-val gap <= 0.02)"
+    },
+    {
+      "Variant": "Default RF (L1-FS)",
+      "Metric": "F1-macro",
+      "Train Mean": 0.937834,
+      "Train Std": 0.001277,
+      "Val Mean": 0.935615,
+      "Val Std": 0.000594,
+      "Gap (Train - Val) Mean": 0.002219,
+      "Gap (Train - Val) Std": 0.001408,
+      "Train (Mean \u00b1 Std)": "0.9378 \u00b1 0.0013",
+      "Validation (Mean \u00b1 Std)": "0.9356 \u00b1 0.0006",
+      "Gap (Mean \u00b1 Std)": "+0.0022 \u00b1 0.0014",
+      "Diagnostic Assessment": "Well-generalized (negligible train-val gap <= 0.02)"
+    },
+    {
+      "Variant": "Default RF (L1-FS)",
+      "Metric": "ROC-AUC",
+      "Train Mean": 0.999608,
+      "Train Std": 4.8e-05,
+      "Val Mean": 0.999058,
+      "Val Std": 6.5e-05,
+      "Gap (Train - Val) Mean": 0.000549,
+      "Gap (Train - Val) Std": 2.9e-05,
+      "Train (Mean \u00b1 Std)": "0.9996 \u00b1 0.0000",
+      "Validation (Mean \u00b1 Std)": "0.9991 \u00b1 0.0001",
+      "Gap (Mean \u00b1 Std)": "+0.0005 \u00b1 0.0000",
+      "Diagnostic Assessment": "Well-generalized (negligible train-val gap <= 0.02)"
+    },
+    {
+      "Variant": "Tuned RF (L1-FS)",
+      "Metric": "Average Precision",
+      "Train Mean": 0.992296,
+      "Train Std": 0.000765,
+      "Val Mean": 0.983775,
+      "Val Std": 0.001039,
+      "Gap (Train - Val) Mean": 0.008521,
+      "Gap (Train - Val) Std": 0.000412,
+      "Train (Mean \u00b1 Std)": "0.9923 \u00b1 0.0008",
+      "Validation (Mean \u00b1 Std)": "0.9838 \u00b1 0.0010",
+      "Gap (Mean \u00b1 Std)": "+0.0085 \u00b1 0.0004",
+      "Diagnostic Assessment": "Well-generalized (negligible train-val gap <= 0.02)"
+    },
+    {
+      "Variant": "Tuned RF (L1-FS)",
+      "Metric": "F1-macro",
+      "Train Mean": 0.943285,
+      "Train Std": 0.001447,
+      "Val Mean": 0.938779,
+      "Val Std": 0.000349,
+      "Gap (Train - Val) Mean": 0.004506,
+      "Gap (Train - Val) Std": 0.001763,
+      "Train (Mean \u00b1 Std)": "0.9433 \u00b1 0.0014",
+      "Validation (Mean \u00b1 Std)": "0.9388 \u00b1 0.0003",
+      "Gap (Mean \u00b1 Std)": "+0.0045 \u00b1 0.0018",
+      "Diagnostic Assessment": "Well-generalized (negligible train-val gap <= 0.02)"
+    },
+    {
+      "Variant": "Tuned RF (L1-FS)",
+      "Metric": "ROC-AUC",
+      "Train Mean": 0.9996,
+      "Train Std": 4e-05,
+      "Val Mean": 0.999133,
+      "Val Std": 4.1e-05,
+      "Gap (Train - Val) Mean": 0.000468,
+      "Gap (Train - Val) Std": 1.4e-05,
+      "Train (Mean \u00b1 Std)": "0.9996 \u00b1 0.0000",
+      "Validation (Mean \u00b1 Std)": "0.9991 \u00b1 0.0000",
+      "Gap (Mean \u00b1 Std)": "+0.0005 \u00b1 0.0000",
+      "Diagnostic Assessment": "Well-generalized (negligible train-val gap <= 0.02)"
+    }
+  ],
+  "gap_comparison": [
+    {
+      "Metric": "Average Precision",
+      "Default RF Gap (Mean \u00b1 Std)": "+0.0102 \u00b1 0.0006",
+      "Tuned RF Gap (Mean \u00b1 Std)": "+0.0085 \u00b1 0.0004",
+      "Gap Change (Tuned - Default)": -0.0016,
+      "Tuned Diagnostic": "Well-generalized (negligible train-val gap <= 0.02)"
+    },
+    {
+      "Metric": "F1-macro",
+      "Default RF Gap (Mean \u00b1 Std)": "+0.0022 \u00b1 0.0014",
+      "Tuned RF Gap (Mean \u00b1 Std)": "+0.0045 \u00b1 0.0018",
+      "Gap Change (Tuned - Default)": 0.0023,
+      "Tuned Diagnostic": "Well-generalized (negligible train-val gap <= 0.02)"
+    },
+    {
+      "Metric": "ROC-AUC",
+      "Default RF Gap (Mean \u00b1 Std)": "+0.0005 \u00b1 0.0000",
+      "Tuned RF Gap (Mean \u00b1 Std)": "+0.0005 \u00b1 0.0000",
+      "Gap Change (Tuned - Default)": -0.0001,
+      "Tuned Diagnostic": "Well-generalized (negligible train-val gap <= 0.02)"
+    }
+  ]
+}

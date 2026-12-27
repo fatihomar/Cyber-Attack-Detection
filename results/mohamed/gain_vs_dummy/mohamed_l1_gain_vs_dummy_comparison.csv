@@ -1,0 +1,17 @@
+Model,Model Key,FS Method,Metric,Dummy Mean,Dummy Std,Model Mean,Model Std,Absolute Gain,Relative Gain (%)
+Random Forest,random_forest,l1,Average Precision,0.048382,1e-06,0.982286,0.001324,0.933905,1930.29
+Random Forest,random_forest,l1,F1-macro,0.487605,0.0,0.935615,0.000594,0.44801,91.88
+Random Forest,random_forest,l1,Recall (Attack),0.0,0.0,0.997428,0.000559,0.997428,
+Random Forest,random_forest,l1,ROC-AUC,0.5,0.0,0.999058,6.5e-05,0.499058,99.81
+Extra Trees,extra_trees,l1,Average Precision,0.048382,1e-06,0.974742,0.000763,0.92636,1914.69
+Extra Trees,extra_trees,l1,F1-macro,0.487605,0.0,0.93217,0.000953,0.444565,91.17
+Extra Trees,extra_trees,l1,Recall (Attack),0.0,0.0,0.999887,6.5e-05,0.999887,
+Extra Trees,extra_trees,l1,ROC-AUC,0.5,0.0,0.998692,4e-05,0.498692,99.74
+Logistic Regression,logistic_regression,l1,Average Precision,0.048382,1e-06,0.933025,0.004475,0.884643,1828.47
+Logistic Regression,logistic_regression,l1,F1-macro,0.487605,0.0,0.928679,0.000808,0.441075,90.46
+Logistic Regression,logistic_regression,l1,Recall (Attack),0.0,0.0,0.998407,0.000712,0.998407,
+Logistic Regression,logistic_regression,l1,ROC-AUC,0.5,0.0,0.997184,0.000102,0.497184,99.44
+Decision Tree,decision_tree,l1,Average Precision,0.048382,1e-06,0.881684,0.012358,0.833302,1722.35
+Decision Tree,decision_tree,l1,F1-macro,0.487605,0.0,0.944392,0.002621,0.456788,93.68
+Decision Tree,decision_tree,l1,Recall (Attack),0.0,0.0,0.924646,0.006744,0.924646,
+Decision Tree,decision_tree,l1,ROC-AUC,0.5,0.0,0.960822,0.003535,0.460822,92.16
