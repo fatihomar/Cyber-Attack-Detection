@@ -1,0 +1,173 @@
+{
+  "stage": "Section 16.3\u201316.4 \u2014 L1 Tuned RF Gain vs. Dummy Baseline (Section 16B)",
+  "scope": "section_16b_dummy_default_tuned_rf",
+  "evaluation_scope": "same_fold_descriptive_audit",
+  "selection_bias_note": "Tuned RF CV metrics are evaluated on the same 3-fold StratifiedGroupKFold partitions used during Section 14 hyperparameter selection and are subject to model selection bias.",
+  "metrics": [
+    "Average Precision",
+    "F1-macro",
+    "Recall (Attack)",
+    "ROC-AUC"
+  ],
+  "note": "Relative gain for Recall (Attack) is undefined because Dummy Recall is 0.0000.",
+  "numeric_comparison": [
+    {
+      "Metric": "Average Precision",
+      "Model": "Dummy Classifier (Section 5)",
+      "FS Method": "bypassed",
+      "Mean": 0.048382,
+      "Std": 1e-06,
+      "Dummy Mean": 0.048382,
+      "Absolute Gain vs Dummy": 0.0,
+      "Relative Gain vs Dummy (%)": 0.0
+    },
+    {
+      "Metric": "Average Precision",
+      "Model": "Default Random Forest (Section 5, L1-FS)",
+      "FS Method": "l1",
+      "Mean": 0.982286,
+      "Std": 0.001324,
+      "Dummy Mean": 0.048382,
+      "Absolute Gain vs Dummy": 0.933905,
+      "Relative Gain vs Dummy (%)": 1930.29
+    },
+    {
+      "Metric": "Average Precision",
+      "Model": "Tuned Random Forest (Section 14, L1-FS Same-Fold Audit)",
+      "FS Method": "l1",
+      "Mean": 0.983775,
+      "Std": 0.001039,
+      "Dummy Mean": 0.048382,
+      "Absolute Gain vs Dummy": 0.935394,
+      "Relative Gain vs Dummy (%)": 1933.36
+    },
+    {
+      "Metric": "F1-macro",
+      "Model": "Dummy Classifier (Section 5)",
+      "FS Method": "bypassed",
+      "Mean": 0.487605,
+      "Std": 0.0,
+      "Dummy Mean": 0.487605,
+      "Absolute Gain vs Dummy": 0.0,
+      "Relative Gain vs Dummy (%)": 0.0
+    },
+    {
+      "Metric": "F1-macro",
+      "Model": "Default Random Forest (Section 5, L1-FS)",
+      "FS Method": "l1",
+      "Mean": 0.935615,
+      "Std": 0.000594,
+      "Dummy Mean": 0.487605,
+      "Absolute Gain vs Dummy": 0.44801,
+      "Relative Gain vs Dummy (%)": 91.88
+    },
+    {
+      "Metric": "F1-macro",
+      "Model": "Tuned Random Forest (Section 14, L1-FS Same-Fold Audit)",
+      "FS Method": "l1",
+      "Mean": 0.938779,
+      "Std": 0.000349,
+      "Dummy Mean": 0.487605,
+      "Absolute Gain vs Dummy": 0.451175,
+      "Relative Gain vs Dummy (%)": 92.53
+    },
+    {
+      "Metric": "Recall (Attack)",
+      "Model": "Dummy Classifier (Section 5)",
+      "FS Method": "bypassed",
+      "Mean": 0.0,
+      "Std": 0.0,
+      "Dummy Mean": 0.0,
+      "Absolute Gain vs Dummy": 0.0,
+      "Relative Gain vs Dummy (%)": null
+    },
+    {
+      "Metric": "Recall (Attack)",
+      "Model": "Default Random Forest (Section 5, L1-FS)",
+      "FS Method": "l1",
+      "Mean": 0.997428,
+      "Std": 0.000559,
+      "Dummy Mean": 0.0,
+      "Absolute Gain vs Dummy": 0.997428,
+      "Relative Gain vs Dummy (%)": null
+    },
+    {
+      "Metric": "Recall (Attack)",
+      "Model": "Tuned Random Forest (Section 14, L1-FS Same-Fold Audit)",
+      "FS Method": "l1",
+      "Mean": 0.994794,
+      "Std": 0.000934,
+      "Dummy Mean": 0.0,
+      "Absolute Gain vs Dummy": 0.994794,
+      "Relative Gain vs Dummy (%)": null
+    },
+    {
+      "Metric": "ROC-AUC",
+      "Model": "Dummy Classifier (Section 5)",
+      "FS Method": "bypassed",
+      "Mean": 0.5,
+      "Std": 0.0,
+      "Dummy Mean": 0.5,
+      "Absolute Gain vs Dummy": 0.0,
+      "Relative Gain vs Dummy (%)": 0.0
+    },
+    {
+      "Metric": "ROC-AUC",
+      "Model": "Default Random Forest (Section 5, L1-FS)",
+      "FS Method": "l1",
+      "Mean": 0.999058,
+      "Std": 6.5e-05,
+      "Dummy Mean": 0.5,
+      "Absolute Gain vs Dummy": 0.499058,
+      "Relative Gain vs Dummy (%)": 99.81
+    },
+    {
+      "Metric": "ROC-AUC",
+      "Model": "Tuned Random Forest (Section 14, L1-FS Same-Fold Audit)",
+      "FS Method": "l1",
+      "Mean": 0.999133,
+      "Std": 4.1e-05,
+      "Dummy Mean": 0.5,
+      "Absolute Gain vs Dummy": 0.499133,
+      "Relative Gain vs Dummy (%)": 99.83
+    }
+  ],
+  "pretty_summary": [
+    {
+      "Metric": "Average Precision",
+      "Dummy (Mean \u00b1 Std)": "0.0484 \u00b1 0.0000",
+      "Default RF L1 (Mean \u00b1 Std)": "0.9823 \u00b1 0.0013",
+      "Default RF Gain vs Dummy": "+0.9339 (+1930.29%)",
+      "Tuned RF L1 Same-Fold (Mean \u00b1 Std)": "0.9838 \u00b1 0.0010",
+      "Tuned RF Gain vs Dummy": "+0.9354 (+1933.36%)",
+      "Tuned - Default Delta": "+0.0015"
+    },
+    {
+      "Metric": "F1-macro",
+      "Dummy (Mean \u00b1 Std)": "0.4876 \u00b1 0.0000",
+      "Default RF L1 (Mean \u00b1 Std)": "0.9356 \u00b1 0.0006",
+      "Default RF Gain vs Dummy": "+0.4480 (+91.88%)",
+      "Tuned RF L1 Same-Fold (Mean \u00b1 Std)": "0.9388 \u00b1 0.0003",
+      "Tuned RF Gain vs Dummy": "+0.4512 (+92.53%)",
+      "Tuned - Default Delta": "+0.0032"
+    },
+    {
+      "Metric": "Recall (Attack)",
+      "Dummy (Mean \u00b1 Std)": "0.0000 \u00b1 0.0000",
+      "Default RF L1 (Mean \u00b1 Std)": "0.9974 \u00b1 0.0006",
+      "Default RF Gain vs Dummy": "+0.9974 (Undefined (Dummy = 0))",
+      "Tuned RF L1 Same-Fold (Mean \u00b1 Std)": "0.9948 \u00b1 0.0009",
+      "Tuned RF Gain vs Dummy": "+0.9948 (Undefined (Dummy = 0))",
+      "Tuned - Default Delta": "-0.0026"
+    },
+    {
+      "Metric": "ROC-AUC",
+      "Dummy (Mean \u00b1 Std)": "0.5000 \u00b1 0.0000",
+      "Default RF L1 (Mean \u00b1 Std)": "0.9991 \u00b1 0.0001",
+      "Default RF Gain vs Dummy": "+0.4991 (+99.81%)",
+      "Tuned RF L1 Same-Fold (Mean \u00b1 Std)": "0.9991 \u00b1 0.0000",
+      "Tuned RF Gain vs Dummy": "+0.4991 (+99.83%)",
+      "Tuned - Default Delta": "+0.0001"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Variant,Metric,Train Mean,Train Std,Val Mean,Val Std,Gap (Train - Val) Mean,Gap (Train - Val) Std,Train (Mean ± Std),Validation (Mean ± Std),Gap (Mean ± Std),Diagnostic Assessment
+Default RF (L1-FS),Average Precision,0.992456,0.000939,0.982286,0.001324,0.010169,0.000638,0.9925 ± 0.0009,0.9823 ± 0.0013,+0.0102 ± 0.0006,Well-generalized (negligible train-val gap <= 0.02)
+Default RF (L1-FS),F1-macro,0.937834,0.001277,0.935615,0.000594,0.002219,0.001408,0.9378 ± 0.0013,0.9356 ± 0.0006,+0.0022 ± 0.0014,Well-generalized (negligible train-val gap <= 0.02)
+Default RF (L1-FS),ROC-AUC,0.999608,4.8e-05,0.999058,6.5e-05,0.000549,2.9e-05,0.9996 ± 0.0000,0.9991 ± 0.0001,+0.0005 ± 0.0000,Well-generalized (negligible train-val gap <= 0.02)
+Tuned RF (L1-FS),Average Precision,0.992296,0.000765,0.983775,0.001039,0.008521,0.000412,0.9923 ± 0.0008,0.9838 ± 0.0010,+0.0085 ± 0.0004,Well-generalized (negligible train-val gap <= 0.02)
+Tuned RF (L1-FS),F1-macro,0.943285,0.001447,0.938779,0.000349,0.004506,0.001763,0.9433 ± 0.0014,0.9388 ± 0.0003,+0.0045 ± 0.0018,Well-generalized (negligible train-val gap <= 0.02)
+Tuned RF (L1-FS),ROC-AUC,0.9996,4e-05,0.999133,4.1e-05,0.000468,1.4e-05,0.9996 ± 0.0000,0.9991 ± 0.0000,+0.0005 ± 0.0000,Well-generalized (negligible train-val gap <= 0.02)

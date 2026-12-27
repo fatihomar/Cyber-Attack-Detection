@@ -1,0 +1,13 @@
+Metric,Model,FS Method,Mean,Std,Dummy Mean,Absolute Gain vs Dummy,Relative Gain vs Dummy (%)
+Average Precision,Dummy Classifier (Section 5),bypassed,0.048382,1e-06,0.048382,0.0,0.0
+Average Precision,"Default Random Forest (Section 5, L1-FS)",l1,0.982286,0.001324,0.048382,0.933905,1930.29
+Average Precision,"Tuned Random Forest (Section 14, L1-FS Same-Fold Audit)",l1,0.983775,0.001039,0.048382,0.935394,1933.36
+F1-macro,Dummy Classifier (Section 5),bypassed,0.487605,0.0,0.487605,0.0,0.0
+F1-macro,"Default Random Forest (Section 5, L1-FS)",l1,0.935615,0.000594,0.487605,0.44801,91.88
+F1-macro,"Tuned Random Forest (Section 14, L1-FS Same-Fold Audit)",l1,0.938779,0.000349,0.487605,0.451175,92.53
+Recall (Attack),Dummy Classifier (Section 5),bypassed,0.0,0.0,0.0,0.0,
+Recall (Attack),"Default Random Forest (Section 5, L1-FS)",l1,0.997428,0.000559,0.0,0.997428,
+Recall (Attack),"Tuned Random Forest (Section 14, L1-FS Same-Fold Audit)",l1,0.994794,0.000934,0.0,0.994794,
+ROC-AUC,Dummy Classifier (Section 5),bypassed,0.5,0.0,0.5,0.0,0.0
+ROC-AUC,"Default Random Forest (Section 5, L1-FS)",l1,0.999058,6.5e-05,0.5,0.499058,99.81
+ROC-AUC,"Tuned Random Forest (Section 14, L1-FS Same-Fold Audit)",l1,0.999133,4.1e-05,0.5,0.499133,99.83
